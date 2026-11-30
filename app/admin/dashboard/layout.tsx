@@ -11,6 +11,7 @@ import {
   PlusCircle,
   LayoutDashboard,
   MessageSquare,
+  Wand2,
 } from "lucide-react";
 
 export default function AdminLayout({
@@ -50,6 +51,7 @@ export default function AdminLayout({
     { label: "All Blogs", href: "/admin/dashboard/blogs", icon: FileText },
     { label: "New Blog", href: "/admin/dashboard/blogs/new", icon: PlusCircle },
     { label: "Guestbook", href: "/admin/dashboard/guestbook", icon: MessageSquare },
+    { label: "Humanizer", href: "/admin/dashboard/humanizer", icon: Wand2 },
   ];
 
   return (
