@@ -4,7 +4,8 @@ import type { NextConfig } from "next";
  * Content-Security-Policy.
  *
  * The site loads: an inline theme-init script, Umami analytics
- * (cloud.umami.is), Google AdSense (googlesyndication / doubleclick), and
+ * (cloud.umami.is), Google AdSense (googlesyndication / doubleclick), the
+ * CleverHumanizer admin widget (widgets.cleverhumanizer.ai), and
  * images from Cloudinary, Spotify, GitHub/Google avatars. Fonts are
  * self-hosted by next/font at build time.
  *
@@ -17,7 +18,7 @@ import type { NextConfig } from "next";
  */
 const csp = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://cloud.umami.is https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net",
+  "script-src 'self' 'unsafe-inline' https://cloud.umami.is https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://widgets.cleverhumanizer.ai",
   "style-src 'self' 'unsafe-inline'",
   // Images: 'self' + data/blob for app assets, plus any HTTPS host so Notion
   // book covers from arbitrary CDNs (Amazon, Goodreads, Google Books, publisher
@@ -25,8 +26,8 @@ const csp = [
   // other directive (script/connect/frame) stays strictly allowlisted.
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
-  "connect-src 'self' https://cloud.umami.is https://api-gateway.umami.dev https://*.googlesyndication.com https://*.doubleclick.net",
-  "frame-src https://*.googlesyndication.com https://*.doubleclick.net",
+  "connect-src 'self' https://cloud.umami.is https://api-gateway.umami.dev https://*.googlesyndication.com https://*.doubleclick.net https://*.cleverhumanizer.ai",
+  "frame-src https://*.googlesyndication.com https://*.doubleclick.net https://*.cleverhumanizer.ai",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
