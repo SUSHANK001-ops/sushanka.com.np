@@ -1,37 +1,39 @@
 import type { Metadata } from "next";
-import { Geist, JetBrains_Mono, Noto_Sans_Devanagari, Fraunces, Caveat } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Providers from "./ui/Providers";
 import { themeInitScript } from "./ui/theme/ThemeProvider";
 
-const geist = Geist({
+const geist = localFont({
+  src: "../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2",
   variable: "--font-geist",
-  subsets: ["latin"],
+  weight: "100 900",
 });
 
-// Serif display face for headings — the signature editorial voice.
-const fraunces = Fraunces({
+const fraunces = localFont({
+  src: "../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2",
   variable: "--font-serif",
-  subsets: ["latin"],
+  weight: "100 900",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const jetbrainsMono = localFont({
+  src: "../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2",
   variable: "--font-jetbrains",
-  subsets: ["latin"],
+  weight: "100 800",
 });
 
-const notoSansDevanagari = Noto_Sans_Devanagari({
+const notoSansDevanagari = localFont({
+  src: "../node_modules/@fontsource-variable/noto-sans-devanagari/files/noto-sans-devanagari-devanagari-wght-normal.woff2",
   variable: "--font-devanagari",
-  subsets: ["devanagari"],
-  weight: ["400", "500", "600", "700"],
+  weight: "100 900",
 });
 
-// Handwritten marker face for the homepage pull-quote.
-const caveat = Caveat({
+const caveat = localFont({
+  src: "../node_modules/@fontsource-variable/caveat/files/caveat-latin-wght-normal.woff2",
   variable: "--font-handwritten",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: "400 700",
 });
+
 export const metadata: Metadata = {
   title: "Sushanka Lamichhane – DevOps Engineer & Full-Stack Developer",
   description:
