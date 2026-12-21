@@ -1,3 +1,4 @@
+import { getWriting } from '@/lib/journey'
 import React from 'react'
 import type { Metadata } from 'next'
 import DashboardGrid from './DashboardGrid'
@@ -7,7 +8,16 @@ export const metadata: Metadata = {
   description: 'Live dashboard — GitHub activity, now playing, local time, and more.',
 }
 
-export default function DashboardPage() {
+export const revalidate = 60
+
+export default async function DashboardPage() {
+  const [post] = await getWriting()
+  const latest = {
+    title: post?.title ?? 'Browse the blog',
+    date: post?.date ?? '',
+    excerpt: post?.text ?? '',
+    href: post?.href ?? '/blog',
+  }
   return (
     <div className="mx-auto max-w-4xl px-5 pt-32 pb-16 md:pt-36">
       <p className="eyebrow eyebrow-dot mb-3">Live</p>
@@ -19,7 +29,7 @@ export default function DashboardPage() {
       </p>
 
       <div className="mt-10">
-        <DashboardGrid />
+        <DashboardGrid latest={latest} />
       </div>
     </div>
   )

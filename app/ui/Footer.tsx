@@ -1,7 +1,6 @@
 'use client'
 import React from 'react'
 import Link from 'next/link'
-import Image from 'next/image'
 import {
   User, Wrench, FileText, Sparkles,
   MessageSquare, Mail, BookOpen, Layers,
@@ -9,7 +8,6 @@ import {
   Instagram, Github, Linkedin, Rss,
 } from 'lucide-react'
 import { identity, nepaliQuote } from '@/data/config'
-import SpinBadge from './delight/SpinBadge'
 import NptClock from './delight/NptClock'
 
 interface FLink {
@@ -33,14 +31,14 @@ const columns: FLink[][] = [
     { label: 'Projects', href: '/projects', icon: Wrench },
   ],
   [
-    { label: 'Projects', href: '/projects', icon: FolderGit2 },
+    { label: 'Life', href: '/life', icon: FolderGit2 },
     { label: 'Books', href: '/books', icon: BookOpen },
-    { label: 'Feedback', href: '/guestbook', icon: MessageCircle },
+    { label: 'Journal', href: '/journal', icon: MessageCircle },
     { label: 'Dashboard', href: '/dashboard', icon: BarChart3 },
   ],
   [
     { label: 'Instagram', href: 'https://www.instagram.com/the_sushank_lamichhane/', icon: Instagram, external: true },
-    { label: 'Blog', href: identity.blogUrl, icon: Rss, external: true },
+    { label: 'RSS', href: '/feed.xml', icon: Rss, external: true },
     { label: 'GitHub', href: 'https://github.com/SUSHANK001-ops', icon: Github, external: true },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/sushank001-ops/', icon: Linkedin, external: true },
   ],
