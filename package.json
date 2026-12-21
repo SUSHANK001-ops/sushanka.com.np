@@ -10,6 +10,11 @@
     "spotify:token": "node scripts/spotify-token.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/caveat": "^5.3.1",
+    "@fontsource-variable/fraunces": "^5.3.2",
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource-variable/noto-sans-devanagari": "^5.3.2",
     "@gsap/react": "^2.1.2",
     "@lexical/clipboard": "^0.41.0",
     "@lexical/code": "^0.41.0",
