@@ -8,6 +8,7 @@ import SoundToggle from './sound/SoundToggle'
 
 const links = [
   { label: 'Home', href: '/' },
+  { label: 'Life', href: '/life' },
   { label: 'About', href: '/about' },
   { label: 'Projects', href: '/projects' },
   { label: 'Blog', href: '/blog' },
@@ -27,10 +28,6 @@ const Navbar = () => {
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
-
-  useEffect(() => {
-    setOpen(false)
-  }, [pathname])
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
@@ -103,6 +100,7 @@ const Navbar = () => {
       <div
         className={`fixed inset-0 z-50 md:hidden ${open ? 'pointer-events-auto' : 'pointer-events-none'}`}
         aria-hidden={!open}
+        inert={!open}
       >
         <div
           onClick={() => setOpen(false)}
@@ -111,7 +109,7 @@ const Navbar = () => {
           }`}
         />
         <aside
-          className={`absolute right-0 top-0 h-full w-72 border-l border-border bg-surface p-6 transition-transform duration-300 ${
+          className={`absolute right-0 top-0 h-full w-72 overflow-y-auto border-l border-border bg-surface p-6 transition-transform duration-300 ${
             open ? 'translate-x-0' : 'translate-x-full'
           }`}
         >
@@ -129,6 +127,7 @@ const Navbar = () => {
                 <li key={link.label}>
                   <Link
                     href={link.href}
+                    onClick={() => setOpen(false)}
                     data-click-sound
                     className={`font-serif text-lg transition-colors ${
                       active ? 'text-foreground' : 'text-muted hover:text-foreground'

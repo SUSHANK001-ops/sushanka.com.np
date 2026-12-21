@@ -207,23 +207,22 @@ GET  /api/users        200  11ms
 export const projects: Project[] = [
   {
     number: '01',
-    title: 'Zomato Clone — DevSecOps CI/CD Pipeline',
-    tagline: 'End-to-end DevSecOps pipeline deploying a React app on AWS EC2.',
-    description:
-      'An enterprise-ready DevSecOps CI/CD pipeline that securely builds, analyzes, scans, containerizes, and deploys a Zomato Clone React app on AWS EC2. Jenkins runs SonarQube analysis and quality gates, Trivy filesystem and image scans, a multi-stage Docker build, Docker Hub publishing, and automated deployment through Nginx.',
-    builtWith: ['Jenkins', 'Docker', 'SonarQube', 'Trivy', 'Nginx', 'AWS EC2'],
-    githubUrl: 'https://github.com/SUSHANK001-ops/Devops_Projects/tree/main/Project-1',
-    image: '/projects/zomato-devsecops.png',
+    title: 'CloudNativeOps',
+    tagline: 'Taking a task manager from Docker Compose to Kubernetes.',
+    description: 'A deployment lab for a task manager with an API gateway, authentication, task and worker services. I used it to practice container builds, service discovery, database migrations and persistent storage.',
+    builtWith: ['Kubernetes', 'Docker', 'GitHub Actions', 'PostgreSQL', 'Redis'],
+    githubUrl: 'https://github.com/SUSHANK001-ops/CloudNativeOps',
   },
   {
     number: '02',
-    title: 'Netflix Clone — DevSecOps CI/CD Pipeline',
-    tagline: 'Secure Jenkins pipeline with scanning, monitoring, and Docker delivery.',
+    title: 'UrlShare',
+    tagline: 'File sharing with QR links and auto-expiry.',
     description:
-      'A reproducible DevSecOps workflow that builds and ships a Netflix clone on AWS EC2. Jenkins orchestrates SonarQube code analysis, Trivy filesystem and container scans, Docker Hub publishing, deployment on port 8081, email reports, and optional Prometheus and Grafana monitoring.',
-    builtWith: ['Jenkins', 'Docker', 'SonarQube', 'Trivy', 'Prometheus', 'Grafana', 'AWS EC2'],
-    githubUrl: 'https://github.com/SUSHANK001-ops/Devops_Projects/tree/main/Project-2',
-    image: '/projects/netflix-devsecops.png',
+      'A full-stack file sharing web app that allows users to upload files up to 100MB and generate public download links with QR code sharing and automatic expiration. Built with a responsive UI and cloud-based file storage.',
+    builtWith: ['Next.js', 'Express', 'PostgreSQL', 'Cloudinary'],
+    liveUrl: 'https://urlshare.sushanka.com.np',
+    githubUrl: 'https://github.com/SUSHANK001-ops/UrlShare.git',
+    image: '/projects/urlshare.png',
   },
   {
     number: '03',
@@ -247,17 +246,26 @@ export const projects: Project[] = [
   },
   {
     number: '05',
-    title: 'UrlShare',
-    tagline: 'File sharing with QR links and auto-expiry.',
+    title: 'Zomato Clone — DevSecOps CI/CD Pipeline',
+    tagline: 'End-to-end DevSecOps pipeline deploying a React app on AWS EC2.',
     description:
-      'A full-stack file sharing web app that allows users to upload files up to 100MB and generate public download links with QR code sharing and automatic expiration. Built with a responsive UI and cloud-based file storage.',
-    builtWith: ['Next.js', 'Express', 'PostgreSQL', 'Cloudinary'],
-    liveUrl: 'https://urlshare.sushanka.com.np',
-    githubUrl: 'https://github.com/SUSHANK001-ops/UrlShare.git',
-    image: '/projects/urlshare.png',
+      'An enterprise-ready DevSecOps CI/CD pipeline that securely builds, analyzes, scans, containerizes, and deploys a Zomato Clone React app on AWS EC2. Jenkins runs SonarQube analysis and quality gates, Trivy filesystem and image scans, a multi-stage Docker build, Docker Hub publishing, and automated deployment through Nginx.',
+    builtWith: ['Jenkins', 'Docker', 'SonarQube', 'Trivy', 'Nginx', 'AWS EC2'],
+    githubUrl: 'https://github.com/SUSHANK001-ops/Devops_Projects/tree/main/Project-1',
+    image: '/projects/zomato-devsecops.png',
   },
   {
     number: '06',
+    title: 'Netflix Clone — DevSecOps CI/CD Pipeline',
+    tagline: 'Secure Jenkins pipeline with scanning, monitoring, and Docker delivery.',
+    description:
+      'A reproducible DevSecOps workflow that builds and ships a Netflix clone on AWS EC2. Jenkins orchestrates SonarQube code analysis, Trivy filesystem and container scans, Docker Hub publishing, deployment on port 8081, email reports, and optional Prometheus and Grafana monitoring.',
+    builtWith: ['Jenkins', 'Docker', 'SonarQube', 'Trivy', 'Prometheus', 'Grafana', 'AWS EC2'],
+    githubUrl: 'https://github.com/SUSHANK001-ops/Devops_Projects/tree/main/Project-2',
+    image: '/projects/netflix-devsecops.png',
+  },
+  {
+    number: '07',
     title: 'SenBlog',
     tagline: 'Full-stack blogging platform with rich editing.',
     description:
@@ -267,7 +275,7 @@ export const projects: Project[] = [
     image: '/projects/senblog.png',
   },
   {
-    number: '07',
+    number: '08',
     title: 'SenTools',
     description:
       'A comprehensive utility toolkit web app with multiple developer and productivity tools built into a single platform. Clean UI with intuitive navigation.',

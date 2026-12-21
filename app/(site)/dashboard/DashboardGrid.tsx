@@ -12,10 +12,8 @@ import {
   ShieldCheck,
 } from 'lucide-react'
 import {
-  analytics,
   dailyTools,
   certifications,
-  latestBlogFallback,
   currentlyLearning,
 } from '@/data/config'
 import GithubCard from './cards/GithubCard'
@@ -45,18 +43,17 @@ interface LatestPost {
   date: string
   excerpt: string
   href: string
-  external: boolean
 }
 
-const DashboardGrid = () => {
+const DashboardGrid = ({ latest }: { latest: LatestPost }) => {
   const gridRef = useGsapReveal<HTMLDivElement>({ stagger: 0.08, y: 24 })
   const { data: session } = useSession()
   const isAdmin = Boolean(session?.user?.isAdmin)
 
-  // Live analytics from Umami (public share), falling back to config defaults.
+  // Live analytics from Umami (public share), showing dashes until available.
   const [stats, setStats] = useState<UmamiStats>({
-    totalViews: analytics.totalViews,
-    uniqueVisitors: analytics.uniqueVisitorsThisMonth,
+    totalViews: '—',
+    uniqueVisitors: '—',
     totalVisits: '—',
     shareUrl: 'https://cloud.umami.is/share/kraP5kOntalF4dZ3',
   })
@@ -65,32 +62,6 @@ const DashboardGrid = () => {
       .then((r) => r.json())
       .then((d) => {
         if (d && d.ok) setStats(d)
-      })
-      .catch(() => {})
-  }, [])
-
-  // Latest post from this site's own blog (MongoDB), fallback to config.
-  const [latest, setLatest] = useState<LatestPost>({
-    title: latestBlogFallback.title,
-    date: latestBlogFallback.date,
-    excerpt: latestBlogFallback.excerpt,
-    href: latestBlogFallback.url,
-    external: true,
-  })
-  useEffect(() => {
-    fetch('/api/blog')
-      .then((r) => r.json())
-      .then((d) => {
-        const post = d?.blogs?.[0]
-        if (post) {
-          setLatest({
-            title: post.title,
-            date: post.dateposted,
-            excerpt: post.Titledescription ?? '',
-            href: `/blog/${post.slug}`,
-            external: false,
-          })
-        }
       })
       .catch(() => {})
   }, [])
@@ -179,23 +150,12 @@ const DashboardGrid = () => {
         <p className="text-sm font-semibold text-foreground">{latest.title}</p>
         <p className="mt-1 font-mono text-xs text-muted">{formatDate(latest.date)}</p>
         <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-muted">{latest.excerpt}</p>
-        {latest.external ? (
-          <a
-            href={latest.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-4 inline-flex items-center gap-1 text-xs text-muted transition-colors hover:text-foreground"
-          >
-            Read <ArrowUpRight size={12} />
-          </a>
-        ) : (
-          <Link
-            href={latest.href}
-            className="mt-4 inline-flex items-center gap-1 text-xs text-muted transition-colors hover:text-foreground"
-          >
-            Read <ArrowUpRight size={12} />
-          </Link>
-        )}
+        <Link
+          href={latest.href}
+          className="mt-4 inline-flex items-center gap-1 text-xs text-muted transition-colors hover:text-foreground"
+        >
+          Read <ArrowUpRight size={12} />
+        </Link>
       </div>
 
       {/* Card 8 — Currently learning */}

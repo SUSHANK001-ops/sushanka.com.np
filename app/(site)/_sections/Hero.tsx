@@ -88,8 +88,7 @@ const Hero = () => {
             <span className="marker-underline font-semibold text-foreground">
               cloud infrastructure and web apps
             </span>{' '}
-            from {identity.location} — clean design, reliable deploys, and
-            things that keep running while you sleep.
+            in {identity.location}. I write about what I ship, what breaks, and what I learn while fixing it.
           </p>
 
           {/* Availability + live clock */}

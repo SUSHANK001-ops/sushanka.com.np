@@ -1,66 +1,12 @@
 import React from 'react'
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
-import connectDB from '@/lib/db'
-import BlogModel from '@/model/blogModel'
-import { latestBlogFallback } from '@/data/config'
-
-interface PostPreview {
-  slug: string
-  title: string
-  description: string
-  date?: string
-}
-
-function formatDate(value?: string) {
-  if (!value) return ''
-  const d = new Date(value)
-  if (isNaN(d.getTime())) return ''
-  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
-}
-
-async function getLatestPosts(): Promise<PostPreview[]> {
-  try {
-    await connectDB()
-    // Only published posts, newest first (dateposted, falling back to createdAt).
-    const blogs = await BlogModel.find({ published: { $ne: false } })
-      .sort({ dateposted: -1, createdAt: -1 })
-      .limit(3)
-      .select('slug title Titledescription dateposted createdAt')
-      .lean<
-        {
-          slug: string
-          title: string
-          Titledescription: string
-          dateposted?: string
-          createdAt?: string
-        }[]
-      >()
-
-    return blogs.map((b) => ({
-      slug: b.slug,
-      title: b.title,
-      description: b.Titledescription,
-      date: b.dateposted || b.createdAt,
-    }))
-  } catch {
-    return []
-  }
-}
+import { getWriting } from '@/lib/journey'
+import { displayDate } from './Timeline'
 
 const LatestBlog = async () => {
-  let posts = await getLatestPosts()
-
-  if (posts.length === 0) {
-    posts = [
-      {
-        slug: '',
-        title: latestBlogFallback.title,
-        description: latestBlogFallback.excerpt,
-        date: latestBlogFallback.date,
-      },
-    ]
-  }
+  const posts = (await getWriting()).filter(post => post.kind === 'Writing').slice(0, 3)
+  if (!posts.length) return null
 
   return (
     <div className="editorial-page">
@@ -69,25 +15,25 @@ const LatestBlog = async () => {
 
       {/* Stacked-paper cards */}
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
-        {posts.map((post, i) => {
-          const href = post.slug ? `/blog/${post.slug}` : '/blog'
+        {posts.map((post) => {
+          const href = post.href
           return (
             <Link
-              key={post.slug || i}
+              key={post.id}
               href={href}
               data-click-sound
               className="paper-card group block"
             >
-              {formatDate(post.date) && (
+              {displayDate(post.date) && (
                 <span className="font-mono text-[0.65rem] text-muted">
-                  {formatDate(post.date)}
+                  {displayDate(post.date)}
                 </span>
               )}
               <h3 className="mt-2 serif-title text-base leading-snug text-foreground group-hover:text-link">
                 {post.title}
               </h3>
               <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-muted">
-                {post.description}
+                {post.text}
               </p>
             </Link>
           )

@@ -111,10 +111,10 @@ const AboutBento = () => {
           {/* Green welcome card — with a "My journey" link */}
           <div className="tile tile-green col-span-1 flex min-h-[150px] flex-col justify-between">
             <p className="text-[0.9rem] font-semibold leading-snug text-foreground">
-              Welcome to my corner of the web — where infrastructure meets craft. 👋
+              How I got from my first web pages to running containers.
             </p>
             <Link
-              href="/about"
+              href="/life"
               data-click-sound
               className="group/j mt-2 inline-flex w-fit items-center gap-1 text-xs font-semibold text-foreground/70 transition-colors hover:text-foreground"
             >
@@ -136,8 +136,7 @@ const AboutBento = () => {
             <div>
               <p className="text-base font-bold tracking-tight">Constantly learning</p>
               <p className="tile-sub mt-1.5 max-w-md text-xs leading-relaxed">
-                Outside of client work I&apos;m going deeper on {currentlyLearning},
-                automating everything, and sharpening my craft.
+                I’m exploring {currentlyLearning}. <Link href="/now" className="underline underline-offset-4">What I’m doing now</Link>
               </p>
             </div>
             <div className="flex items-center gap-2 rounded-full bg-[#fffdf5] px-3 py-2 shadow-sm dark:bg-[#1c1b14]">

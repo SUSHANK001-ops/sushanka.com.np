@@ -107,7 +107,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="icon" href="/logo.svg" type="image/svg+xml" />
-        <link rel="canonical" href="https://sushanka.com.np" />
+        <link rel="alternate" type="application/rss+xml" title="Life in progress" href="/feed.xml" />
         {/* Set theme before paint to avoid a flash of the wrong theme. */}
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         {/* Umami analytics — privacy-friendly, cookieless page view tracking. */}
